@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GigTally
 
-## Getting Started
+GigTally is a free rideshare GST estimator for Australian drivers. Estimate GST for a week, month, or quarter, include income from multiple platforms and business-use expenses, and download a PDF summary for your records or accountant.
 
-First, run the development server:
+The calculator runs without an account, and entered figures are not saved by the app.
+
+## Features
+
+- Estimate GST on income and eligible expense credits.
+- Enter income from Uber, DiDi, and other platforms.
+- Add common vehicle, platform, and business expenses with business-use percentages.
+- Include a vehicle purchase and apply the car cost limit used by the estimate.
+- Optionally estimate income tax to set aside using the app's 2026–27 resident tax rates.
+- Download a PDF summary of the calculation.
+- Read a short guide to rideshare GST and BAS figures.
+
+## Getting started
+
+### Requirements
+
+- Node.js
+- npm
+
+### Install and run locally
 
 ```bash
+git clone <your-repository-url>
+cd rideshare-tax
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev       # Start the development server
+npm run build     # Create a production build
+npm run start     # Run the production build
+npm run lint      # Check the project with ESLint
+npx vitest run    # Run the tests
+```
 
-## Learn More
+## Calculation notes
 
-To learn more about Next.js, take a look at the following resources:
+The app estimates GST on fares as one-eleventh of the entered income, then subtracts estimated GST credits based on expenses and their business-use percentages. Registration and other expense-specific GST rules may affect the amount you can claim. The optional income-tax estimate annualises the selected period and excludes the Medicare levy, tax offsets, and vehicle depreciation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tax rules, rates, and limits can change. Check your figures against current Australian Taxation Office guidance and speak with a registered tax professional about your circumstances.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Built with
 
-## Deploy on Vercel
+- [Next.js](https://nextjs.org/) and [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [jsPDF](https://github.com/parallax/jsPDF)
+- [Vitest](https://vitest.dev/)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Disclaimer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GigTally provides estimates for general information only. It is not tax, financial, or legal advice, and it is not affiliated with Uber, DiDi, or the Australian Taxation Office. Do not enter your tax file number or other sensitive information.
